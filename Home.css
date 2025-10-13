@@ -625,7 +625,8 @@ html, body {
     display: inline-block;
     white-space: nowrap;
     position: absolute;
-    left: 1.5em;
+    font-family: cursive;
+    left: 1em;
     top: 50%;
     transform: translateY(-50%);
     background: #fff;
@@ -634,29 +635,46 @@ html, body {
     font-size: 0.9em;
 }
 
-.usa{
-    top: 51%;
-    left: 24%;
+.mit{
+    top: 49%;
+    left: 27%;
 }
 
-.uk{
-    top: 43%;
-    left: 46.3%;
+.su{
+    top: 51.5%;
+    left: 14%;
 }
 
-.china{
-    top: 57%;
-    left: 78%;
+.su span{
+    left: -10em;
 }
 
-.sthkorea{
-    top: 52%;
-    left: 81%;
+.hu{
+    top: 47%;
+    left: 27.5%;
 }
 
-.brazil{
-    top: 75%;
-    left: 35%;
+.hu span{
+    left: -10em;
+}
+
+.ux{
+    top: 44%;
+    left: 46.2%;
+}
+
+.ca{
+    top: 42%;
+    left: 46.5%;
+}
+
+.ca span{
+    left: -6em;
+}
+
+.cal{
+    top: 53.5%;
+    left: 14.5%;
 }
 
 @keyframes pulse {
