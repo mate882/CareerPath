@@ -1,22 +1,20 @@
+// --- Slider for selected professions ---
 const wrapper = document.getElementById('sliderWrapper');
 const prevBtn = document.getElementById('prevBtn');
 const nextBtn = document.getElementById('nextBtn');
 const dotsContainer = document.getElementById('dots');
 
-const wrapper1 = document.getElementById('sliderWrapper1');
-const searchInput = document.getElementById('searchInput');
-const skillFilter = document.getElementById('skillFilter');
-
 let currentIndex = 0;
 const cardsPerView = window.innerWidth >= 768 ? 3 : 1;
 
-const showProfessions = ["Computer Science", "Medicine", "Law", "Architecture", "Aerospace Engineering"];
+const showProfessions = ["Computer Science", "Medicine", "Economics", "Education", "Business Administration"];
 const filteredProfessions = professions.filter(prof => showProfessions.includes(prof.name));
 
+// Render slider cards
 filteredProfessions.forEach((prof, index) => {
   const shortSkills = prof.skills.slice(0, 2).map(s => s.name).join(', </br>');
   const shortUniversities = prof.universities.slice(0, 2).map(u => u.name).join(', </br>');
-  
+
   const li = document.createElement('li');
   li.className = 'prof-card';
   li.innerHTML = `
@@ -35,7 +33,6 @@ filteredProfessions.forEach((prof, index) => {
     </div>
     <a href="Detail.html?id=${prof.id ?? index}" class="see-more">See more</a><br>
   `;
-  
   wrapper.appendChild(li);
 
   const dot = document.createElement('div');
@@ -46,9 +43,9 @@ filteredProfessions.forEach((prof, index) => {
 });
 
 function updateSlider() {
-  const cardWidth = 350 + 20;
+  const cardWidth = 350 + 20; 
   wrapper.style.transform = `translateX(-${currentIndex * cardWidth}px)`;
-  
+
   document.querySelectorAll('.dot').forEach((dot, index) => {
     dot.classList.toggle('active', index === currentIndex);
   });
@@ -79,20 +76,13 @@ nextBtn.addEventListener('click', () => {
 updateSlider();
 
 
-const allSkills = [...new Set(professions.flatMap(prof => prof.skills.map(s => s.name)))];
-allSkills.forEach(skill => {
-  const option = document.createElement('option');
-  option.value = skill;
-  option.textContent = skill;
-  skillFilter.appendChild(option);
-});
+const wrapper1 = document.getElementById('sliderWrapper1');
 
-function renderProfessions(filteredProfessions) {
+function renderProfessionsList(profs) {
   wrapper1.innerHTML = '';
+  const profsToShow = profs.slice(0, 15); 
 
-  const filteredProfessions1 = filteredProfessions.slice(0, 15)
-
-  filteredProfessions1.forEach((prof, index) => {
+  profsToShow.forEach((prof, index) => {
     const shortSkills = prof.skills.slice(0, 2).map(s => s.name).join(', </br>');
     const shortUniversities = prof.universities.slice(0, 2).map(u => u.name).join(', </br>');
 
@@ -100,6 +90,10 @@ function renderProfessions(filteredProfessions) {
     li.className = 'prof-card1';
     li.innerHTML = `
       <span class="prof-name">${prof.name}</span>
+      <div class="prof-detail">
+        <span class="label">Degree:</span>
+        <span class="value">${prof.degree}</span>
+      </div>
       <div class="prof-detail">
         <span class="label">Skills:</span>
         <span class="value">${shortSkills} ...</span>
@@ -110,27 +104,9 @@ function renderProfessions(filteredProfessions) {
       </div>
       <a href="Detail.html?id=${prof.id ?? index}" class="see-more">See more</a><br>
     `;
-
     wrapper1.appendChild(li);
   });
 }
 
-function filterProfessions() {
-  const searchTerm = searchInput.value.toLowerCase();
-  const selectedSkill = skillFilter.value;
-
-  const filtered = professions.filter(prof => {
-    const nameMatch = prof.name.toLowerCase().includes(searchTerm);
-    const skillsMatch = prof.skills.some(s => s.name.toLowerCase().includes(searchTerm));
-    const skillFilterMatch = selectedSkill ? prof.skills.some(s => s.name === selectedSkill) : true;
-
-    return (nameMatch || skillsMatch) && skillFilterMatch; 
-  });
-
-  renderProfessions(filtered);
-}
-
-searchInput.addEventListener('input', filterProfessions);
-skillFilter.addEventListener('change', filterProfessions);
-
-renderProfessions(professions);
+// Initialize list
+renderProfessionsList(professions);

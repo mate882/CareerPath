@@ -1,0 +1,84 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #000428 0%, #004e92 100%);
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+#profList {
+    list-style: none;
+    padding: 0;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+#profList li {
+    background: #001a3d;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    border-left: 5px solid #004e92;
+}
+
+#profList strong {
+    color: #ffffff;
+    font-size: 1.5em;
+    display: block;
+    margin-bottom: 15px;
+}
+
+#profList em {
+    color: #66b3ff;
+    font-weight: 600;
+    font-style: normal;
+}
+
+#profList br {
+    line-height: 1.8;
+}
+
+#profList li {
+    color: #e0e0e0;
+}
+
+/* Style for skill and university images */
+#profList img {
+    border: 2px solid #000428;
+    background: white;
+    padding: 8px;
+    border-radius: 8px;
+    margin: 5px;
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    display: inline-block;
+    vertical-align: middle;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.back-link {
+    display: inline-block;
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 12px 24px;
+    background: white;
+    color: #000428;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.back-link:hover {
+    background: #000428;
+    color: white;
+    transform: translateX(-5px);
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+}

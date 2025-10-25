@@ -3,9 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="AllProfessions.css">
     <title>All Professions</title>
 </head>
 <body>
-    
+    <a class="a" href="Home.html">⬅ Back</a>
+
+    <h1 class="title">All Professions</h1>
+
+    <div class="slider-container1">
+        <input type="text" id="searchInput" placeholder="Search careers...">
+        
+        <button id="openFilterBtn">Filter</button>
+
+        <div id="filterBox" class="hidden">
+            <input type="text" id="skillSearch" placeholder="Search skills...">
+            <div id="skillsList"></div>
+            <button id="applyFilterBtn">Apply Filter</button>
+        </div>
+        
+        <ul class="slider-wrapper1" id="sliderWrapper1"></ul>
+    </div>
+
+
+    <script src="Data.js"></script>
+    <script src="AllProfessions.js"></script>
 </body>
 </html>
