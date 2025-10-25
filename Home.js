@@ -80,7 +80,7 @@ const wrapper1 = document.getElementById('sliderWrapper1');
 
 function renderProfessionsList(profs) {
   wrapper1.innerHTML = '';
-  const profsToShow = profs.slice(0, 15); 
+  const profsToShow = profs.slice(0, 9); 
 
   profsToShow.forEach((prof, index) => {
     const shortSkills = prof.skills.slice(0, 2).map(s => s.name).join(', </br>');

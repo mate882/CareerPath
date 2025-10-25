@@ -1,67 +1,165 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background: linear-gradient(135deg, #000428 0%, #004e92 100%);
-    margin: 0;
     padding: 20px;
     min-height: 100vh;
+    color: #e0e0e0;
 }
 
-#profList {
-    list-style: none;
-    padding: 0;
-    max-width: 800px;
+.container {
+    max-width: 1200px;
     margin: 0 auto;
 }
 
-#profList li {
+.profile-header {
     background: #001a3d;
     border-radius: 12px;
-    padding: 25px;
-    margin-bottom: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
     border-left: 5px solid #004e92;
 }
 
-#profList strong {
+.profile-name {
     color: #ffffff;
-    font-size: 1.5em;
-    display: block;
-    margin-bottom: 15px;
+    font-size: 2em;
+    margin-bottom: 10px;
+    font-weight: bold;
 }
 
-#profList em {
+.profile-degree {
     color: #66b3ff;
+    font-size: 1.1em;
+    font-style: italic;
+}
+
+.section-title {
+    color: #66b3ff;
+    font-size: 1.3em;
     font-weight: 600;
-    font-style: normal;
+    margin-bottom: 20px;
+    margin-top: 30px;
 }
 
-#profList br {
-    line-height: 1.8;
+/* Skills Section - Separate Container */
+.skills-container {
+    background: #001a3d;
+    border-radius: 12px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    position: relative;
 }
 
-#profList li {
-    color: #e0e0e0;
+.skills-container::before {
+    content: '';
+    position: absolute;
+    left: 58px;
+    top: 85px;
+    bottom: 30px;
+    width: 2px;
+    background: #004e92;
 }
 
-/* Style for skill and university images */
-#profList img {
-    border: 2px solid #000428;
+.skill-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    position: relative;
+    transition: transform 0.2s;
+    margin-left: 100px;
+}
+
+.skill-item::before {
+    content: '';
+    position: absolute;
+    left: -70px;
+    top: 50%;
+    width: 40px;
+    height: 2px;
+    background: #004e92;
+}
+
+.skill-item:hover {
+    transform: translateX(5px);
+}
+
+.skill-icon {
+    width: 60px;
+    height: 60px;
     background: white;
-    padding: 8px;
+    border: 2px solid #004e92;
     border-radius: 8px;
-    margin: 5px;
-    width: 50px;
-    height: 50px;
+    padding: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    flex-shrink: 0;
+}
+
+.skill-icon img {
+    width: 100%;
+    height: 100%;
     object-fit: contain;
-    display: inline-block;
-    vertical-align: middle;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.skill-name {
+    color: #ffffff;
+    font-size: 1.1em;
+    font-weight: 500;
+}
+
+/* Universities Section - Separate Container */
+.universities-container {
+    background: #001a3d;
+    border-radius: 12px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.university-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    transition: transform 0.2s;
+}
+
+.university-item:hover {
+    transform: translateX(5px);
+}
+
+.university-icon {
+    width: 60px;
+    height: 60px;
+    background: white;
+    border: 2px solid #004e92;
+    border-radius: 8px;
+    padding: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    flex-shrink: 0;
+}
+
+.university-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.university-name {
+    color: #ffffff;
+    font-size: 1.1em;
+    font-weight: 500;
 }
 
 .back-link {
     display: inline-block;
-    max-width: 800px;
-    margin: 20px auto;
     padding: 12px 24px;
     background: white;
     color: #000428;
@@ -69,7 +167,8 @@ body {
     border-radius: 8px;
     font-weight: 600;
     transition: all 0.3s ease;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    margin-top: 20px;
 }
 
 .back-link:hover {
@@ -78,7 +177,69 @@ body {
     transform: translateX(-5px);
 }
 
-.container {
-    max-width: 800px;
-    margin: 0 auto;
+.not-found {
+    background: #001a3d;
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+    color: #ff6b6b;
+    font-size: 1.2em;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    body {
+    padding: 10px;
+    }
+
+    .profile-header,
+    .skills-container,
+    .universities-container {
+    padding: 20px;
+    }
+
+    .profile-name {
+    font-size: 1.5em;
+    }
+
+    .profile-degree {
+    font-size: 1em;
+    }
+
+    .section-title {
+    font-size: 1.1em;
+    }
+
+    .skill-item,
+    .university-item {
+    padding: 12px 0;
+    }
+
+    .skill-icon,
+    .university-icon {
+    width: 50px;
+    height: 50px;
+    }
+
+    .skill-name,
+    .university-name {
+    font-size: 1em;
+    }
+}
+
+@media (max-width: 480px) {
+    .profile-name {
+    font-size: 1.3em;
+    }
+
+    .skill-icon,
+    .university-icon {
+    width: 45px;
+    height: 45px;
+    }
+
+    .skill-name,
+    .university-name {
+    font-size: 0.95em;
+    }
 }

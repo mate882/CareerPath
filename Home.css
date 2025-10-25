@@ -737,12 +737,11 @@ html, body {
     }
     
     .world-map {
-        font-size: 14px;
+        display: none;
     }
     
-    .pin img {
-        width: 250%;
-        height: 25px;
+    .maptitle {
+        display: none;
     }
 }
 
