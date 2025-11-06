@@ -7,7 +7,7 @@ const dotsContainer = document.getElementById('dots');
 let currentIndex = 0;
 const cardsPerView = window.innerWidth >= 768 ? 3 : 1;
 
-const showProfessions = ["Computer Science", "Medicine", "Economics", "Education", "Business Administration"];
+const showProfessions = ["Computer Science", "Medicine", "Economics", "Aerospace Engineering"];
 const filteredProfessions = professions.filter(prof => showProfessions.includes(prof.name));
 
 // Render slider cards
